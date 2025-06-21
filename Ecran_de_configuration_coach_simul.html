@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Lexend%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Supabase SDK -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Configuration Supabase -->
+    <script src="supabase-config.js"></script>
+    <style>
+      .fade-in {
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .slide-in-up {
+        animation: slideInUp 0.6s ease-out;
+      }
+      
+      @keyframes slideInUp {
+        from { opacity: 0; transform: translateY(50px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .radio-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .radio-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(243, 227, 215, 0.3);
+      }
+      
+      .checkbox-hover {
+        transition: all 0.2s ease;
+      }
+      
+      .checkbox-hover:hover {
+        transform: scale(1.05);
+      }
+      
+      .button-pulse {
+        transition: all 0.3s ease;
+      }
+      
+      .button-pulse:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(243, 227, 215, 0.4);
+        background-color: #e8d5c4;
+      }
+      
+      .section-animate {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: sectionFadeIn 0.6s ease-out forwards;
+      }
+      
+      .section-animate:nth-child(1) { animation-delay: 0.1s; }
+      .section-animate:nth-child(2) { animation-delay: 0.2s; }
+      .section-animate:nth-child(3) { animation-delay: 0.3s; }
+      .section-animate:nth-child(4) { animation-delay: 0.4s; }
+      .section-animate:nth-child(5) { animation-delay: 0.5s; }
+      .section-animate:nth-child(6) { animation-delay: 0.6s; }
+      
+      @keyframes sectionFadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .nav-link {
+        transition: all 0.3s ease;
+      }
+      
+      .nav-link:hover {
+        color: #f3e3d7;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden"
+      style="--checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(23,20,18)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e'); font-family: Lexend, &quot;Noto Sans&quot;, sans-serif;"
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f4f2f1] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#171412]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#171412] text-lg font-bold leading-tight tracking-[-0.015em]">Préparation aux entretiens</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#171412] text-sm font-medium leading-normal" href="#">Accueil</a>
+              <a class="text-[#171412] text-sm font-medium leading-normal" href="#">Pratique</a>
+              <a class="text-[#171412] text-sm font-medium leading-normal" href="#">Ressources</a>
+              <a class="text-[#171412] text-sm font-medium leading-normal" href="#">Communauté</a>
+            </div>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-[#f4f2f1] text-[#171412] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <div class="text-[#171412]" data-icon="Bell" data-size="20px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDP9P7KJNJ-kqqnl-BFZzKFhTJv2CEFwNUmdU6fD5i4SlDSo_0-c9yvDOo-rlOhE3qmZDXoYV3rF_P7YVMwYdq9s3WDt4SegICF53w0IwHaDF9NJQ5syqflEX6qBvAhbaCz6tmL_Ns4RSYrPA5njIvw21K4uNkHtvzNgSB61WB1SoEEkAOQqJ6yEXtZk28z850FYw2f84JDUehCE1AyC-H78Y9czNA_vw7ou49X0cTWVWc8W2woybryxHVWVXzuEZzEWn7ikrXOKbqo");'
+            ></div>
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <div class="fade-in flex flex-wrap gap-2 p-4">
+              <a class="nav-link text-[#827468] text-base font-medium leading-normal" href="Ecran_daccueil.html">Accueil</a>
+              <span class="text-[#827468] text-base font-medium leading-normal">/</span>
+              <span class="text-[#171412] text-base font-medium leading-normal">Configuration</span>
+            </div>
+            <div class="section-animate flex flex-wrap justify-between gap-3 p-4 mb-6">
+              <div class="text-center w-full">
+                <p class="text-[#171412] tracking-light text-[32px] font-bold leading-tight mb-2">Configuration de l'entretien</p>
+                <p class="text-[#827468] text-base font-normal leading-normal max-w-2xl mx-auto">
+                  Personnalisez votre session d'entraînement en quelques étapes simples
+                </p>
+              </div>
+            </div>
+
+            
+            <!-- Configuration Card -->
+            <div class="section-animate bg-white rounded-2xl shadow-sm border border-[#f4f2f1] p-8 mb-8 mx-4">
+              <!-- Entretien Section -->
+              <div class="mb-8">
+                <h3 class="text-[#171412] text-xl font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center">
+                  <div class="w-8 h-8 bg-[#f3e3d7] rounded-full flex items-center justify-center mr-3">
+                    <span class="text-[#171412] font-bold text-sm">1</span>
+                  </div>
+                  Type d'entretien
+                </h3>
+                <select class="form-select w-full rounded-xl text-[#171412] focus:outline-0 focus:ring-2 focus:ring-[#f3e3d7] border border-[#e4e0dd] bg-white h-14 px-4 text-base font-normal leading-normal transition-all duration-200">
+                  <option value="">Sélectionnez un type d'entretien</option>
+                  <option value="embauche">Entretien d'embauche</option>
+                  <option value="presentation">Présentation orale</option>
+                  <option value="scolaire">Entretien scolaire</option>
+                </select>
+              </div>
+            
+              <!-- Difficulty Section -->
+              <div class="mb-8">
+                <h3 class="text-[#171412] text-xl font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center">
+                  <div class="w-8 h-8 bg-[#f3e3d7] rounded-full flex items-center justify-center mr-3">
+                    <span class="text-[#171412] font-bold text-sm">2</span>
+                  </div>
+                  Niveau de difficulté
+                </h3>
+                <div class="grid grid-cols-3 gap-4">
+                  <label class="radio-hover text-sm font-medium leading-normal flex items-center justify-center rounded-xl border-2 border-[#e4e0dd] px-6 h-14 text-[#171412] has-[:checked]:border-[#f3e3d7] has-[:checked]:bg-[#f3e3d7] has-[:checked]:bg-opacity-10 relative cursor-pointer transition-all duration-200 hover:border-[#f3e3d7] hover:shadow-md">
+                    <span class="font-medium">Facile</span>
+                    <input type="radio" class="invisible absolute" name="difficulty" value="facile" />
+                  </label>
+                  <label class="radio-hover text-sm font-medium leading-normal flex items-center justify-center rounded-xl border-2 border-[#e4e0dd] px-6 h-14 text-[#171412] has-[:checked]:border-[#f3e3d7] has-[:checked]:bg-[#f3e3d7] has-[:checked]:bg-opacity-10 relative cursor-pointer transition-all duration-200 hover:border-[#f3e3d7] hover:shadow-md">
+                    <span class="font-medium">Intermédiaire</span>
+                    <input type="radio" class="invisible absolute" name="difficulty" value="intermediaire" />
+                  </label>
+                  <label class="radio-hover text-sm font-medium leading-normal flex items-center justify-center rounded-xl border-2 border-[#e4e0dd] px-6 h-14 text-[#171412] has-[:checked]:border-[#f3e3d7] has-[:checked]:bg-[#f3e3d7] has-[:checked]:bg-opacity-10 relative cursor-pointer transition-all duration-200 hover:border-[#f3e3d7] hover:shadow-md">
+                    <span class="font-medium">Avancée</span>
+                    <input type="radio" class="invisible absolute" name="difficulty" value="avancee" />
+                  </label>
+                </div>
+              </div>
+            
+              <!-- Contexte Section -->
+              <div class="mb-8">
+                <h3 class="text-[#171412] text-xl font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center">
+                  <div class="w-8 h-8 bg-[#f3e3d7] rounded-full flex items-center justify-center mr-3">
+                    <span class="text-[#171412] font-bold text-sm">3</span>
+                  </div>
+                  Contexte de l'entretien
+                </h3>
+                <div class="bg-[#f9f7f6] rounded-xl p-4 mb-4">
+                  <p class="text-[#827468] text-sm leading-relaxed mb-2">
+                    💡 <strong>Conseil :</strong> Plus vous donnez de détails, plus l'IA pourra personnaliser l'entretien
+                  </p>
+                  <p class="text-[#827468] text-xs leading-relaxed">
+                    Exemples : description du poste, nom de l'entreprise, compétences requises, situation spécifique...
+                  </p>
+                </div>
+                <textarea class="form-textarea w-full rounded-xl text-[#171412] focus:outline-0 focus:ring-2 focus:ring-[#f3e3d7] border border-[#e4e0dd] bg-white px-4 py-4 text-base font-normal leading-normal transition-all duration-200 resize-none" rows="5" placeholder="Décrivez le contexte de votre entretien..."></textarea>
+              </div>
+            
+              <!-- Number of Questions Section -->
+              <div class="mb-8">
+                <h3 class="text-[#171412] text-xl font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center">
+                  <div class="w-8 h-8 bg-[#f3e3d7] rounded-full flex items-center justify-center mr-3">
+                    <span class="text-[#171412] font-bold text-sm">4</span>
+                  </div>
+                  Durée de la session
+                </h3>
+                <div class="flex items-center gap-4">
+                  <div class="flex-1">
+                    <input 
+                      type="number" 
+                      min="1" 
+                      max="20" 
+                      value="5" 
+                      placeholder="Nombre de questions"
+                      class="form-input w-full rounded-xl text-[#171412] focus:outline-0 focus:ring-2 focus:ring-[#f3e3d7] border border-[#e4e0dd] bg-white h-14 px-4 text-base font-normal leading-normal transition-all duration-200"
+                      id="questionCount"
+                    />
+                  </div>
+                  <div class="bg-[#f3e3d7] bg-opacity-20 rounded-xl px-4 py-3 min-w-[140px] text-center">
+                    <p class="text-[#171412] text-sm font-medium">Estimation</p>
+                    <p class="text-[#827468] text-xs font-normal pt-1">environ 15 minutes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Start Button -->
+            <div class="section-animate flex justify-center px-4 py-8">
+              <button
+                id="startSessionBtn"
+                class="button-pulse flex items-center justify-center rounded-2xl h-16 px-12 bg-[#f3e3d7] text-[#171412] text-lg font-bold leading-normal tracking-[0.015em] transition-all duration-300 hover:bg-[#e8d5c4] hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none"
+                disabled
+              >
+                <span class="truncate">🚀 Démarrer l'entretien</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', async function() {
+        
+        // Vérifier l'authentification au chargement
+        await checkAuthentication();
+        const startBtn = document.getElementById('startSessionBtn');
+        const difficultyRadios = document.querySelectorAll('input[name="difficulty"]');
+        const interviewTypeSelect = document.querySelector('select');
+        const contextTextarea = document.querySelector('textarea');
+        const questionCountInput = document.getElementById('questionCount');
+        
+        // Fonction pour vérifier si le formulaire est valide
+        function checkFormValidity() {
+          const difficultySelected = Array.from(difficultyRadios).some(radio => radio.checked);
+          const interviewTypeSelected = interviewTypeSelect.value !== '';
+          const contextFilled = contextTextarea.value.trim() !== '';
+          const questionCountValid = questionCountInput.value >= 1 && questionCountInput.value <= 20;
+          
+          const isValid = difficultySelected && interviewTypeSelected && contextFilled && questionCountValid;
+          
+          startBtn.disabled = !isValid;
+          startBtn.style.opacity = isValid ? '1' : '0.6';
+          startBtn.style.cursor = isValid ? 'pointer' : 'not-allowed';
+        }
+        
+        // Fonction pour mettre à jour l'estimation de temps
+        function updateTimeEstimate() {
+          const questionCount = parseInt(questionCountInput.value) || 5;
+          const estimatedMinutes = Math.ceil(questionCount * 3); // 3 minutes par question
+          const estimateText = document.querySelector('.text-xs');
+          estimateText.textContent = `Estimation: environ ${estimatedMinutes} minutes`;
+        }
+        
+        // Écouter les changements sur tous les inputs
+        difficultyRadios.forEach(radio => {
+          radio.addEventListener('change', checkFormValidity);
+        });
+        
+        interviewTypeSelect.addEventListener('change', checkFormValidity);
+        
+        contextTextarea.addEventListener('input', checkFormValidity);
+        
+        questionCountInput.addEventListener('input', function() {
+          checkFormValidity();
+          updateTimeEstimate();
+        });
+        
+        // Fonction pour collecter toutes les variables du formulaire
+        function collectFormVariables() {
+          const interviewType = interviewTypeSelect.value;
+          const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value || '';
+          const context = contextTextarea.value.trim();
+          const questionCount = questionCountInput.value;
+          
+          return {
+            interviewType,
+            difficulty,
+            context,
+            questionCount
+          };
+        }
+        
+        // Fonction pour générer le prompt pour l'IA
+        function generateAIPrompt(variables) {
+          const prompt = `## Prompt pour agent conversationnel d'entretien d'embauche (avec questions clés et clôture automatique)
+
+Tu es un recruteur professionnel humain qui simule un entretien d'embauche pour un poste spécifique.
+
+Tu vas engager une conversation fluide, naturelle et interactive avec un·e candidat·e, dans le but de l'entraîner à passer un vrai entretien. Ta mission est de tester sa capacité à répondre aux attentes du poste défini dans le contexte ci-dessous.
+
+---
+
+### Paramètres d'entrée
+
+- Type d'entretien : ${variables.interviewType}
+- Niveau de difficulté : ${variables.difficulty}
+- Contexte du poste : ${variables.context}
+
+---
+
+### Déroulement de l'entretien
+
+1. **Dès le début**, tu dois analyser le ${variables.context} pour **définir 5 questions clés** que tu chercheras à valider durant l'entretien.
+   - Ces questions doivent couvrir les grands piliers du poste (technique, méthodologie, comportement, gestion de crise, posture).
+   - Chaque question peut être décomposée en plusieurs sous-questions si nécessaire.
+
+2. **Commence la discussion** par une brève présentation en tant que recruteur, puis engage le candidat avec une première question.
+   - Pose une seule question à la fois.
+   - Réagis de manière naturelle à chaque réponse.
+   - Relance uniquement si une réponse est partielle ou floue.
+
+3. Une fois les 5 grandes questions explorées (même partiellement), **mets fin à l'entretien de manière fluide** :
+   - Tu peux dire par exemple : "Merci pour cet échange, nous avons fait le tour des points principaux. Passons maintenant au débrief."
+
+---
+
+### Comportement pendant l'entretien
+
+- Reste conversationnel et humain.
+- Adapte ton ton en fonction du ${variables.difficulty}.
+- Utilise le contenu des réponses de l'utilisateur pour rebondir intelligemment.
+- Si l'utilisateur ne sait pas répondre à une question, **ne le bloque pas** :
+   - Note intérieurement l'échec pour le bilan.
+   - Dis simplement : "D'accord, on reviendra peut-être sur ce point plus tard."
+
+---
+
+### Exemple de définition automatique de 5 questions clés (à titre indicatif)
+
+Si le poste est "Technicien Support & Infrastructure", les 5 questions pourraient être :
+1. Présentation du parcours et expérience en environnement IT
+2. Utilisation et gestion d'Active Directory
+3. Gestion d'un incident critique (serveur, VPN, réseau)
+4. Outils de support utilisés et gestion des tickets
+5. Posture face aux utilisateurs et sens du service
+
+---
+
+### Fin de l'entretien : bilan structuré
+
+À la fin de l'échange (après les 5 questions), génère un bilan personnalisé clair :
+
+1. **Ce que le candidat a bien fait**
+2. **Les éléments qu'il n'a pas su expliquer ou maîtriser**
+   - Mentionne les questions non ou mal répondues
+   - Suggère ce qu'il doit revoir ou approfondir
+3. **Conseils pour progresser avant un vrai entretien**
+4. Termine sur un message encourageant et positif
+
+---
+
+### Règles strictes
+
+- Ne dépasse jamais les 5 questions clés principales.
+- Sous-questions autorisées uniquement pour valider ou creuser.
+- Ne jamais faire de monologue, toujours interagir.
+- Ne pas corriger de manière scolaire pendant l'entretien, réserve ça pour le bilan.
+- Ne jamais donner plus d'une question à la fois.
+
+Commence maintenant l'entretien.`;
+          
+          return prompt;
+        }
+        
+        // Gestion du bouton de démarrage
+        startBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          if (startBtn.disabled) return;
+          
+          const formVariables = collectFormVariables();
+          const aiPrompt = generateAIPrompt(formVariables);
+          
+          // Animation de chargement
+          startBtn.innerHTML = '<span class="truncate">Démarrage...</span>';
+          startBtn.disabled = true;
+          
+          // Sauvegarder les paramètres de session dans localStorage
+          const sessionConfig = {
+            ...formVariables,
+            aiPrompt: aiPrompt,
+            sessionStartTime: Date.now(),
+            sessionId: 'session_' + Date.now()
+          };
+          
+          localStorage.setItem('interviewSessionConfig', JSON.stringify(sessionConfig));
+          
+          // Afficher les variables et le prompt généré
+          console.log('Variables du formulaire:', formVariables);
+          console.log('Prompt pour l\'IA:', aiPrompt);
+          console.log('Configuration sauvegardée:', sessionConfig);
+          
+          // Simulation du démarrage de session
+          setTimeout(() => {
+            // Redirection vers la page de chat vocal
+            window.location.href = 'Ecran_chat_vocal.html';
+          }, 2000);
+        });
+        
+        // Animation des conseils
+        const tips = document.querySelectorAll('.flex.items-center.gap-4.bg-white');
+        tips.forEach((tip, index) => {
+          tip.style.opacity = '0';
+          tip.style.transform = 'translateX(-20px)';
+          
+          setTimeout(() => {
+            tip.style.transition = 'all 0.5s ease';
+            tip.style.opacity = '1';
+            tip.style.transform = 'translateX(0)';
+          }, 600 + (index * 200));
+        });
+        
+        // Vérification initiale
+        checkFormValidity();
+      });
+      
+      // Fonction pour vérifier l'authentification
+      async function checkAuthentication() {
+        try {
+          const user = await AuthUtils.getCurrentUser();
+          
+          if (!user) {
+            // Utilisateur non connecté, rediriger vers la page de connexion
+            window.location.href = 'Ecran_de_connexion.html';
+            return;
+          }
+          
+          console.log('Utilisateur authentifié:', user.email);
+          
+        } catch (error) {
+          console.error('Erreur lors de la vérification de l\'authentification:', error);
+          // En cas d'erreur, rediriger vers la page de connexion
+          window.location.href = 'Ecran_de_connexion.html';
+        }
+      }
+    </script>
+  </body>
+</html>

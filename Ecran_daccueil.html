@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Lexend%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Supabase SDK -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Configuration Supabase -->
+    <script src="supabase-config.js"></script>
+    <style>
+      .fade-in {
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      
+      .button-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .button-hover:hover {
+        transform: translateY(-2px);
+        background-color: #e8d5c4;
+        box-shadow: 0 4px 12px rgba(245, 242, 240, 0.6);
+      }
+      
+      .slide-in-left {
+        animation: slideInLeft 0.6s ease-out 0.2s both;
+      }
+      
+      .slide-in-right {
+        animation: slideInRight 0.6s ease-out 0.4s both;
+      }
+      
+      @keyframes slideInLeft {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      
+      @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      
+      .table-fade-in {
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+      }
+      
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden" style='font-family: Lexend, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f5f2f0] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#181411]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#181411] text-lg font-bold leading-tight tracking-[-0.015em]">Opalis</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-[#f5f2f0] text-[#181411] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <div class="text-[#181411]" data-icon="Bell" data-size="20px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+            <div class="relative">
+              <div
+                id="userMenu"
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 cursor-pointer hover:opacity-80 transition-opacity"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlOX9MhrFaNmkIe7PX4Fj3uJXtnUfxdvvK7qEJPYcIGKFUCCHJWXql7dfzfUMhX2jtK7M6Prq_vHx6r0Yd35JHKoarM4Fwl6FwFHiR1b4F4Qnyowa3V3DcmSm7WBQMjpibVMl8pHuG_o4ZRyjDYmFz0P1B0KB3q_WCDqZD0Gu7vWTM28-Bxz376cvTaiHTVZiNKllO4aj0zK3aM6fZj3as9diy-RNbTxvM8WRdY-BRlBuS_mBobDl9TGlqnsWFe1NKr-Xk7qrsyCBM");'
+                title="Menu utilisateur"
+              ></div>
+              <!-- Menu déroulant utilisateur -->
+              <div id="userDropdown" class="absolute top-12 right-0 bg-white rounded-lg shadow-lg border border-gray-200 py-2 w-48 hidden z-50">
+                <div class="px-4 py-2 border-b border-gray-100">
+                  <p id="userEmail" class="text-sm text-gray-600">Chargement...</p>
+                </div>
+                <button id="logoutBtn" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                  Se déconnecter
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <h2 id="welcomeMessage" class="fade-in text-[#181411] tracking-light text-[28px] font-bold leading-tight px-4 text-left pb-3 pt-5">Bienvenue</h2>
+            <div class="p-4">
+              <div class="card-hover slide-in-left flex items-stretch justify-between gap-4 rounded-xl">
+                <div class="flex flex-[2_2_0px] flex-col gap-4">
+                  <div class="flex flex-col gap-1">
+                    <p class="text-[#181411] text-base font-bold leading-tight">Coaching</p>
+                    <p class="text-[#8a7260] text-sm font-normal leading-normal">Améliorez vos compétences d'entretien avec notre coach vocal IA.</p>
+                  </div>
+                  <button
+                    id="coachingBtn"
+                    class="button-hover flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 flex-row-reverse bg-[#f5f2f0] text-[#181411] text-sm font-medium leading-normal w-fit"
+                  >
+                    <span class="truncate">Commencer le coaching</span>
+                  </button>
+                </div>
+                <div
+                  class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1"
+                  style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiJIHgnMUPzIMWL7_3a-EATkdFGBUPaUH3Q9PPdjf8Bok7eqyFGiyDT2FaReqTzDRVUNSjRwL5RjHA0eY-tPB8JFV3hdgMCBQdFGV1bw59aov8JA1ppNzWBPGo09xV3wbhfTh9uDJjAkClOMCarW3Pl7B3JBHTgPfLT5T9nu7cignJpSA9dretjIKwGrZ-XgRUpOCxKobFGMu-tHjxq8bO9CWGCHwtQF3De1T_mtoBuR8uIBjkXx7hzr-miwsBSH1WGJbTSpf-10bK");'
+                ></div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="card-hover slide-in-right flex items-stretch justify-between gap-4 rounded-xl">
+                <div class="flex flex-[2_2_0px] flex-col gap-4">
+                  <div class="flex flex-col gap-1">
+                    <p class="text-[#181411] text-base font-bold leading-tight">Simulation d'entretien</p>
+                    <p class="text-[#8a7260] text-sm font-normal leading-normal">Simulez des scénarios d'entretien réels et obtenez des commentaires.</p>
+                  </div>
+                  <button
+                     id="simulationBtn"
+                     class="button-hover flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 flex-row-reverse bg-[#f5f2f0] text-[#181411] text-sm font-medium leading-normal w-fit"
+                   >
+                     <span class="truncate">Commencer la simulation</span>
+                   </button>
+                </div>
+                <div
+                  class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1"
+                  style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtUklQ587ozzEEC_xDQgC0QPn-h5bdPGIsG0rGhEl4XFSpj6Gy9M8-TRy4NeM5-N8jR_miT-7Pa3ZK7mjMAeAolHDm_wejrRbjKf0a0zTu9qyT1HEnB8AAeWXWQA72FDG__hm_bjMR5X8jRyTPUwMkqooxIqb2uY9-4SdO6A6qaJtRDas8rYn4fYD3FTRZ15H1HiTNDN_-wT9Uyrvexl0TbtX6zIm3EywuXydG0OxtAyzhhA_nVaA3BqF-5QfrDrlq9ybVDSvoGw-a");'
+                ></div>
+              </div>
+            </div>
+            <h2 class="fade-in text-[#181411] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Historique récent</h2>
+            <div class="table-fade-in px-4 py-3 @container">
+              <div class="flex overflow-hidden rounded-xl border border-[#e6e0db] bg-white">
+                <table class="flex-1">
+                  <thead>
+                    <tr class="bg-white">
+                      <th class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-120 px-4 py-3 text-left text-[#181411] w-[400px] text-sm font-medium leading-normal">Date</th>
+                      <th class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-240 px-4 py-3 text-left text-[#181411] w-[400px] text-sm font-medium leading-normal">Type</th>
+                      <th class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-360 px-4 py-3 text-left text-[#181411] w-[400px] text-sm font-medium leading-normal">Mode</th>
+                      <th
+                        class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-480 px-4 py-3 text-left text-[#181411] w-60 text-[#8a7260] text-sm font-medium leading-normal"
+                      ></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t border-t-[#e6e0db]">
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-120 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        14 juillet 2024
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-240 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        Entretien d'embauche
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-360 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">Maquette</td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-480 h-[72px] px-4 py-2 w-60 text-[#8a7260] text-sm font-bold leading-normal tracking-[0.015em]">
+                        Revoir
+                      </td>
+                    </tr>
+                    <tr class="border-t border-t-[#e6e0db]">
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-120 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        10 juillet 2024
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-240 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        Concours public
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-360 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">Pratique</td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-480 h-[72px] px-4 py-2 w-60 text-[#8a7260] text-sm font-bold leading-normal tracking-[0.015em]">
+                        Revoir
+                      </td>
+                    </tr>
+                    <tr class="border-t border-t-[#e6e0db]">
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-120 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        5 juillet 2024
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-240 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">
+                        Entretien académique
+                      </td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-360 h-[72px] px-4 py-2 w-[400px] text-[#8a7260] text-sm font-normal leading-normal">Maquette</td>
+                      <td class="table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-480 h-[72px] px-4 py-2 w-60 text-[#8a7260] text-sm font-bold leading-normal tracking-[0.015em]">
+                        Revoir
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <style>
+                          @container(max-width:120px){.table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-120{display: none;}}
+                @container(max-width:240px){.table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-240{display: none;}}
+                @container(max-width:360px){.table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-360{display: none;}}
+                @container(max-width:480px){.table-cf4edaa5-22aa-43b5-8edb-e2a4b167c483-column-480{display: none;}}
+              </style>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', async function() {
+        // Vérifier l'authentification au chargement
+        await checkAuthentication();
+        
+        // Gestion des boutons de navigation
+        const coachingBtn = document.getElementById('coachingBtn');
+        const simulationBtn = document.getElementById('simulationBtn');
+        
+        // Navigation vers la page de configuration pour le coaching
+        coachingBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Animation de chargement
+          coachingBtn.innerHTML = '<span class="truncate">Chargement...</span>';
+          coachingBtn.disabled = true;
+          
+          setTimeout(() => {
+            window.location.href = 'Ecran_de_configuration_coach_simul.html';
+          }, 500);
+        });
+        
+        // Navigation vers la page de configuration pour la simulation
+        simulationBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Animation de chargement
+          simulationBtn.innerHTML = '<span class="truncate">Chargement...</span>';
+          simulationBtn.disabled = true;
+          
+          setTimeout(() => {
+            window.location.href = 'Ecran_de_configuration_coach_simul.html';
+          }, 500);
+        });
+        
+        // Gestion du menu utilisateur
+        const userMenu = document.getElementById('userMenu');
+        const userDropdown = document.getElementById('userDropdown');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Toggle du menu déroulant
+        userMenu.addEventListener('click', function(e) {
+          e.stopPropagation();
+          userDropdown.classList.toggle('hidden');
+        });
+        
+        // Fermer le menu en cliquant ailleurs
+        document.addEventListener('click', function() {
+          userDropdown.classList.add('hidden');
+        });
+        
+        // Gestion de la déconnexion
+        logoutBtn.addEventListener('click', async function() {
+          try {
+            await AuthUtils.signOut();
+          } catch (error) {
+            console.error('Erreur lors de la déconnexion:', error);
+            // Rediriger quand même vers la page de connexion
+            window.location.href = 'Ecran_de_connexion.html';
+          }
+        });
+        
+        // Animation des lignes du tableau
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach((row, index) => {
+          row.style.opacity = '0';
+          row.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            row.style.transition = 'all 0.5s ease';
+            row.style.opacity = '1';
+            row.style.transform = 'translateY(0)';
+          }, 800 + (index * 100));
+        });
+      });
+      
+      // Fonction pour vérifier l'authentification
+      async function checkAuthentication() {
+        try {
+          const user = await AuthUtils.getCurrentUser();
+          
+          if (!user) {
+            // Utilisateur non connecté, rediriger vers la page de connexion
+            window.location.href = 'Ecran_de_connexion.html';
+            return;
+          }
+          
+          // Mettre à jour l'interface avec les informations utilisateur
+          updateUserInterface(user);
+          
+        } catch (error) {
+          console.error('Erreur lors de la vérification de l\'authentification:', error);
+          // En cas d'erreur, rediriger vers la page de connexion
+          window.location.href = 'Ecran_de_connexion.html';
+        }
+      }
+      
+      // Fonction pour mettre à jour l'interface utilisateur
+      function updateUserInterface(user) {
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const userEmail = document.getElementById('userEmail');
+        
+        // Récupérer le prénom depuis les métadonnées utilisateur
+        const firstName = user.user_metadata?.first_name || user.email.split('@')[0];
+        
+        // Mettre à jour le message de bienvenue
+        welcomeMessage.textContent = `Bienvenue, ${firstName}`;
+        
+        // Mettre à jour l'email dans le menu
+        userEmail.textContent = user.email;
+      }
+    </script>
+  </body>
+</html>

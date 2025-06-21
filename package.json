@@ -1,0 +1,43 @@
+{
+  "name": "opalis-web-secure",
+  "version": "1.0.0",
+  "description": "Application web Opalis avec serveur backend sécurisé pour l'API OpenAI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "install-deps": "npm install",
+    "setup": "npm install && echo '✅ Installation terminée. Configurez votre clé API dans server-config.js puis lancez: npm start'"
+  },
+  "keywords": [
+    "opalis",
+    "ai",
+    "chat",
+    "openai",
+    "secure",
+    "backend"
+  ],
+  "author": "Opalis Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "bugs": {
+    "url": "https://github.com/votre-repo/issues"
+  },
+  "homepage": "https://github.com/votre-repo#readme"
+}

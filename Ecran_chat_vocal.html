@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Lexend%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Séance de coaching - Chat Vocal</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Supabase SDK -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Configuration Supabase -->
+    <script src="supabase-config.js"></script>
+    <style>
+      .fade-in {
+        animation: fadeIn 0.8s ease-in-out;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .slide-in-up {
+        animation: slideInUp 0.6s ease-out;
+      }
+      
+      @keyframes slideInUp {
+        from { opacity: 0; transform: translateY(50px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      .recording-pulse {
+        animation: recordingPulse 1.5s infinite;
+      }
+      
+      @keyframes recordingPulse {
+        0%, 100% { 
+          background-color: #ef4444;
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        50% { 
+          background-color: #dc2626;
+          box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        }
+      }
+      
+      .chat-message {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: messageSlideIn 0.5s ease-out forwards;
+      }
+      
+      @keyframes messageSlideIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .typing-indicator {
+        animation: typing 1.4s infinite;
+      }
+      
+      @keyframes typing {
+        0%, 60%, 100% { transform: translateY(0); }
+        30% { transform: translateY(-10px); }
+      }
+      
+      .wave-animation {
+        animation: wave 1s ease-in-out infinite;
+      }
+      
+      @keyframes wave {
+        0%, 100% { height: 20px; }
+        50% { height: 40px; }
+      }
+      
+      .section-animate {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: sectionFadeIn 0.6s ease-out forwards;
+      }
+      
+      .section-animate:nth-child(1) { animation-delay: 0.1s; }
+      .section-animate:nth-child(2) { animation-delay: 0.2s; }
+      .section-animate:nth-child(3) { animation-delay: 0.3s; }
+      
+      @keyframes sectionFadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden"
+      style="font-family: Lexend, 'Noto Sans', sans-serif;"
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- Header -->
+        <header class="section-animate flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f4f2f1] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#171412]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#171412] text-lg font-bold leading-tight tracking-[-0.015em]">Séance de coaching</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <button class="text-[#171412] text-sm font-medium leading-normal hover:text-[#f3e3d7] transition-colors duration-200" onclick="window.location.href='Ecran_de_configuration_coach_simul.html'">
+                ← Retour à la configuration
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="px-8 lg:px-40 flex flex-1 justify-center py-8">
+          <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+            
+            <!-- Session Info -->
+            <div class="section-animate bg-gradient-to-r from-[#f9f7f6] to-[#faf8f7] rounded-3xl p-8 mb-8 border border-[#f0ede9] shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h1 class="text-[#171412] text-3xl font-bold leading-tight tracking-[-0.02em] mb-3">Session d'entretien</h1>
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <p class="text-[#827468] text-base font-medium leading-normal">Coach IA • Entretien d'embauche • Niveau intermédiaire</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-6">
+                  <div class="bg-white/80 backdrop-blur-sm rounded-2xl px-6 py-3 border border-[#e4e0dd]/50 shadow-sm">
+                    <p class="text-[#171412] text-sm font-semibold">Question 1/5</p>
+                  </div>
+                  <div class="bg-white/80 backdrop-blur-sm rounded-2xl px-6 py-3 border border-[#e4e0dd]/50 shadow-sm">
+                    <p class="text-[#171412] text-sm font-semibold">⏱️ 03:45</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="section-animate bg-white rounded-3xl shadow-lg border border-[#f4f2f1]/50 flex-1 flex flex-col backdrop-blur-sm" style="min-height: 600px;">
+              
+              <!-- Chat Header -->
+              <div class="border-b border-[#f4f2f1]/30 p-8">
+                <div class="flex items-center gap-6">
+                  <div class="w-16 h-16 bg-gradient-to-br from-[#f3e3d7] to-[#e8d5c4] rounded-2xl flex items-center justify-center shadow-md">
+                      <svg class="w-10 h-10 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        <circle cx="9" cy="9" r="1.5"/>
+                        <circle cx="15" cy="9" r="1.5"/>
+                        <path d="M8 13h8v1H8z"/>
+                      </svg>
+                    </div>
+                  <div class="flex-1">
+                    <h3 class="text-[#171412] text-xl font-bold leading-tight mb-1">Coach IA</h3>
+                    <p class="text-[#827468] text-base font-medium leading-normal">Assistant virtuel spécialisé en entretiens</p>
+                  </div>
+                  <div class="flex items-center gap-3 bg-green-50 rounded-full px-4 py-2">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-green-700 text-sm font-medium">En ligne</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chat Messages -->
+              <div class="flex-1 p-8 overflow-y-auto" id="chatMessages" style="background: linear-gradient(to bottom, #ffffff 0%, #fefefe 100%);">
+                <!-- Message du Coach IA -->
+                <div class="chat-message mb-8">
+                  <div class="flex gap-6">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#f3e3d7] to-[#e8d5c4] rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                       <svg class="w-6 h-6 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                         <circle cx="9" cy="9" r="1.5"/>
+                         <circle cx="15" cy="9" r="1.5"/>
+                         <path d="M8 13h8v1H8z"/>
+                       </svg>
+                     </div>
+                    <div class="flex-1 max-w-[85%]">
+                      <div class="bg-gradient-to-r from-[#f9f7f6] to-[#faf8f7] rounded-3xl rounded-tl-lg p-6 shadow-sm border border-[#f0ede9]/50">
+                        <p class="text-[#171412] text-base font-medium leading-relaxed">
+                          Bonjour Imrann ! Je suis ravi de vous accompagner dans cette simulation d'entretien. Nous allons commencer par une question classique : pouvez-vous vous présenter en quelques mots ?
+                        </p>
+                      </div>
+                      <p class="text-[#827468] text-xs font-medium leading-normal mt-3 ml-6">Il y a quelques instants</p>
+                    </div>
+                  </div>
+                </div>
+
+
+
+                <!-- Indicateur de frappe -->
+                <div class="chat-message mb-8" id="typingIndicator" style="display: none;">
+                  <div class="flex gap-6">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#f3e3d7] to-[#e8d5c4] rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                       <svg class="w-6 h-6 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                         <circle cx="9" cy="9" r="1.5"/>
+                         <circle cx="15" cy="9" r="1.5"/>
+                         <path d="M8 13h8v1H8z"/>
+                       </svg>
+                     </div>
+                    <div class="flex-1">
+                      <div class="bg-gradient-to-r from-[#f9f7f6] to-[#faf8f7] rounded-3xl rounded-tl-lg p-6 shadow-sm border border-[#f0ede9]/50">
+                        <div class="flex gap-2">
+                          <div class="w-3 h-3 bg-[#827468] rounded-full typing-indicator" style="animation-delay: 0s;"></div>
+                          <div class="w-3 h-3 bg-[#827468] rounded-full typing-indicator" style="animation-delay: 0.2s;"></div>
+                          <div class="w-3 h-3 bg-[#827468] rounded-full typing-indicator" style="animation-delay: 0.4s;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voice Controls -->
+              <div class="border-t border-[#f4f2f1]/30 p-8 bg-gradient-to-t from-[#fefefe] to-white">
+                <div class="flex items-center justify-center gap-8">
+                  
+                  <!-- Bouton Pause/Play -->
+                  <button 
+                    id="pauseButton" 
+                    class="w-14 h-14 bg-gradient-to-br from-[#e4e0dd] to-[#d4cfc8] rounded-xl flex items-center justify-center transition-all duration-300 hover:from-[#d4cfc8] hover:to-[#c4bfb8] hover:shadow-lg hover:scale-105 shadow-md"
+                    onclick="togglePause()"
+                  >
+                    <svg id="pauseIcon" class="w-6 h-6 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                  </button>
+                  
+                  <!-- Bouton Microphone -->
+                  <button 
+                    id="micButton" 
+                    class="w-20 h-20 bg-gradient-to-br from-[#f3e3d7] to-[#e8d5c4] rounded-2xl flex items-center justify-center transition-all duration-300 hover:from-[#e8d5c4] hover:to-[#dcc7b0] hover:shadow-xl hover:scale-110 shadow-lg"
+                    onclick="toggleRecording()"
+                  >
+                    <svg id="micIcon" class="w-8 h-8 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                      <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                  </button>
+                  
+                  <!-- Visualiseur audio -->
+                  <div class="flex items-center gap-2" id="audioVisualizer" style="display: none;">
+                    <div class="w-2 bg-gradient-to-t from-[#f3e3d7] to-[#e8d5c4] rounded-full wave-animation shadow-sm" style="animation-delay: 0s;"></div>
+                    <div class="w-2 bg-gradient-to-t from-[#f3e3d7] to-[#e8d5c4] rounded-full wave-animation shadow-sm" style="animation-delay: 0.1s;"></div>
+                    <div class="w-2 bg-gradient-to-t from-[#f3e3d7] to-[#e8d5c4] rounded-full wave-animation shadow-sm" style="animation-delay: 0.2s;"></div>
+                    <div class="w-2 bg-gradient-to-t from-[#f3e3d7] to-[#e8d5c4] rounded-full wave-animation shadow-sm" style="animation-delay: 0.3s;"></div>
+                    <div class="w-2 bg-gradient-to-t from-[#f3e3d7] to-[#e8d5c4] rounded-full wave-animation shadow-sm" style="animation-delay: 0.4s;"></div>
+                  </div>
+                  
+                  <!-- Bouton Terminer -->
+                  <button 
+                    id="endButton" 
+                    class="w-14 h-14 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl flex items-center justify-center transition-all duration-300 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg hover:scale-105 shadow-md"
+                    onclick="endSession()"
+                  >
+                    <svg class="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                  </button>
+                </div>
+                
+                <!-- Status Text -->
+                <div class="text-center mt-6">
+                  <p id="statusText" class="text-[#827468] text-base font-medium leading-normal">
+                    Cliquez sur le microphone pour répondre
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="section-animate mt-8">
+              <div class="bg-[#f4f2f1] rounded-full h-3 overflow-hidden shadow-inner">
+                <div class="bg-gradient-to-r from-[#f3e3d7] to-[#e8d5c4] h-full rounded-full transition-all duration-700 shadow-sm" style="width: 20%;"></div>
+              </div>
+              <p class="text-[#827468] text-sm font-medium leading-normal mt-4 text-center">
+                Progression de la session : 1/5 questions
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Variables globales
+      let isRecording = false;
+      let isPaused = false;
+      let currentQuestion = 1;
+      let totalQuestions = 5;
+      let sessionStartTime = Date.now();
+      let recognition = null;
+      let currentTranscript = '';
+      let transcriptionCounter = 0;
+      let sessionConfig = null;
+      let conversationHistory = [];
+      let isAISpeaking = false;
+      let speechSynthesis = window.speechSynthesis;
+      let microphoneStream = null; // Stream réutilisable pour éviter les demandes répétées
+      
+      // Éléments DOM
+      const micButton = document.getElementById('micButton');
+      const micIcon = document.getElementById('micIcon');
+      const pauseButton = document.getElementById('pauseButton');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const statusText = document.getElementById('statusText');
+      const audioVisualizer = document.getElementById('audioVisualizer');
+      const typingIndicator = document.getElementById('typingIndicator');
+      const chatMessages = document.getElementById('chatMessages');
+      
+      // Initialiser la reconnaissance vocale
+      function initSpeechRecognition() {
+        console.log('🎤 Tentative d\'initialisation de la reconnaissance vocale...');
+        
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          console.log('✅ API de reconnaissance vocale disponible:', SpeechRecognition ? 'OUI' : 'NON');
+          
+          recognition = new SpeechRecognition();
+          
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = 'fr-FR';
+          
+          console.log('⚙️ Configuration reconnaissance:', {
+            continuous: recognition.continuous,
+            interimResults: recognition.interimResults,
+            lang: recognition.lang
+          });
+          
+          recognition.onstart = function() {
+            console.log('🟢 Reconnaissance vocale démarrée avec succès');
+            statusText.textContent = 'Écoute en cours... Parlez maintenant';
+          };
+          
+          recognition.onresult = function(event) {
+             console.log('🎯 Résultat de reconnaissance reçu:', event.results.length, 'résultats');
+             
+             let interimTranscript = '';
+             let finalTranscript = '';
+             
+             // Récupérer tout le texte depuis le début
+             for (let i = 0; i < event.results.length; i++) {
+               const transcript = event.results[i][0].transcript;
+               console.log(`📝 Résultat ${i}:`, {
+                 transcript: transcript,
+                 isFinal: event.results[i].isFinal,
+                 confidence: event.results[i][0].confidence
+               });
+               
+               if (event.results[i].isFinal) {
+                 finalTranscript += transcript;
+               } else {
+                 interimTranscript += transcript;
+               }
+             }
+             
+             // Garder tout le texte accumulé
+             currentTranscript = finalTranscript + interimTranscript;
+             
+             // Afficher la transcription en temps réel dans une bulle de message
+             if (currentTranscript.trim()) {
+               updateLiveTranscription(formatTranscript(currentTranscript));
+               console.log('Transcription en cours:', currentTranscript);
+             }
+           };
+           
+           // Fonction pour formater le texte avec majuscules et ponctuation
+           function formatTranscript(text) {
+             if (!text) return '';
+             
+             // Nettoyer le texte
+             let formatted = text.trim();
+             
+             // Ajouter une majuscule au début
+             if (formatted.length > 0) {
+               formatted = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+             }
+             
+             // Ajouter un point à la fin si pas de ponctuation
+             if (formatted.length > 0 && !/[.!?]$/.test(formatted)) {
+               formatted += '.';
+             }
+             
+             return formatted;
+           }
+           
+           // Fonction pour mettre à jour la transcription en temps réel
+           function updateLiveTranscription(text) {
+             let liveMessage = document.getElementById('liveTranscription');
+             
+             if (!liveMessage) {
+               // Créer la bulle de transcription en temps réel avec un ID unique
+               transcriptionCounter++;
+               const uniqueId = 'liveTranscription_' + transcriptionCounter;
+               
+               liveMessage = document.createElement('div');
+               liveMessage.id = 'liveTranscription'; // Garder cet ID pour la logique actuelle
+               liveMessage.setAttribute('data-transcription-id', uniqueId);
+               liveMessage.className = 'chat-message mb-8';
+               liveMessage.innerHTML = `
+                 <div class="flex gap-6 justify-end">
+                   <div class="flex-1 max-w-[75%] flex flex-col items-end">
+                     <div class="bg-gradient-to-r from-[#f3e3d7] to-[#e8d5c4] rounded-3xl rounded-tr-lg p-6 shadow-sm border-2 border-blue-300 animate-pulse">
+                       <p class="liveText text-[#171412] text-base font-medium leading-relaxed">
+                         ${text}
+                       </p>
+                     </div>
+                     <p class="text-[#827468] text-xs font-medium leading-normal mt-3 mr-6 text-right">En cours de transcription...</p>
+                   </div>
+                   <div class="w-10 h-10 bg-gradient-to-br from-[#e4e0dd] to-[#d4cfc8] rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                     <svg class="w-6 h-6 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                       <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                     </svg>
+                   </div>
+                 </div>
+               `;
+               
+               // Insérer le message juste avant l'indicateur de frappe, à la fin du chat
+               const typingIndicator = document.getElementById('typingIndicator');
+               if (typingIndicator) {
+                 chatMessages.insertBefore(liveMessage, typingIndicator);
+               } else {
+                 chatMessages.appendChild(liveMessage);
+               }
+             } else {
+               // Mettre à jour le texte existant
+               const liveTextElement = liveMessage.querySelector('.liveText');
+               if (liveTextElement) {
+                 liveTextElement.textContent = text;
+               }
+             }
+             
+             chatMessages.scrollTop = chatMessages.scrollHeight;
+           }
+          
+          recognition.onerror = function(event) {
+            console.error('❌ Erreur de reconnaissance vocale:', {
+              error: event.error,
+              message: event.message || 'Aucun message d\'erreur'
+            });
+            statusText.textContent = 'Erreur de reconnaissance vocale: ' + event.error;
+            stopRecording();
+          };
+          
+          recognition.onend = function() {
+            console.log('Reconnaissance vocale terminée');
+            if (isRecording) {
+              // Redémarrer automatiquement si on est encore en mode enregistrement
+              recognition.start();
+            }
+          };
+          
+          return true;
+        } else {
+          console.error('La reconnaissance vocale n\'est pas supportée par ce navigateur');
+          statusText.textContent = 'Reconnaissance vocale non supportée par ce navigateur';
+          return false;
+        }
+      }
+      
+      // Fonction pour basculer l'enregistrement
+      async function toggleRecording() {
+        if (isPaused) return;
+        
+        // Empêcher l'enregistrement si l'IA est en train de parler
+        if (isAISpeaking) {
+          statusText.textContent = 'Veuillez attendre que l\'IA termine de parler...';
+          return;
+        }
+        
+        if (!isRecording) {
+          // Vérifier les permissions avant de démarrer
+          const hasPermission = await checkMicrophonePermission();
+          if (!hasPermission) {
+            return;
+          }
+        }
+        
+        isRecording = !isRecording;
+        
+        if (isRecording) {
+          startRecording();
+        } else {
+          stopRecording();
+        }
+      }
+      
+      // Démarrer l'enregistrement
+      function startRecording() {
+        console.log('🎙️ Tentative de démarrage de l\'enregistrement...');
+        
+        if (!recognition) {
+          console.log('⚠️ Reconnaissance vocale non initialisée, initialisation...');
+          if (!initSpeechRecognition()) {
+            console.error('❌ Impossible d\'initialiser la reconnaissance vocale');
+            return; // Sortir si la reconnaissance vocale n'est pas supportée
+          }
+        }
+        
+        console.log('🎨 Mise à jour de l\'interface utilisateur...');
+        micButton.classList.add('recording-pulse');
+        micButton.style.backgroundColor = '#ef4444';
+        micIcon.innerHTML = '<circle cx="12" cy="12" r="10" fill="#dc2626"/>';
+        audioVisualizer.style.display = 'flex';
+        statusText.textContent = 'Écoute en cours... Parlez maintenant';
+        
+        // Réinitialiser la transcription
+        currentTranscript = '';
+        
+        // Finaliser l'ancienne bulle de transcription si elle existe (au lieu de la supprimer)
+        const oldLiveMessage = document.getElementById('liveTranscription');
+        if (oldLiveMessage) {
+          // Finaliser l'ancien message avant de créer un nouveau
+          finalizeLiveTranscription();
+          // Supprimer l'ID pour permettre la création d'un nouveau message
+          oldLiveMessage.removeAttribute('id');
+        }
+        
+        // Démarrer la reconnaissance vocale
+        try {
+          console.log('🚀 Appel de recognition.start()...');
+          console.log('📊 État de recognition:', {
+            exists: !!recognition,
+            type: typeof recognition,
+            continuous: recognition ? recognition.continuous : 'N/A',
+            lang: recognition ? recognition.lang : 'N/A'
+          });
+          
+          recognition.start();
+          console.log('✅ recognition.start() appelé avec succès');
+        } catch (error) {
+          console.error('❌ Erreur lors du démarrage de la reconnaissance:', {
+            name: error.name,
+            message: error.message,
+            stack: error.stack
+          });
+          statusText.textContent = 'Erreur lors du démarrage de la reconnaissance vocale: ' + error.message;
+        }
+      }
+      
+      // Arrêter l'enregistrement
+      function stopRecording() {
+        micButton.classList.remove('recording-pulse');
+        micButton.style.backgroundColor = '#f3e3d7';
+        micIcon.innerHTML = '<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>';
+        audioVisualizer.style.display = 'none';
+        
+        // Arrêter la reconnaissance vocale
+        if (recognition) {
+          recognition.stop();
+        }
+        
+        // NE PAS fermer le stream du microphone ici pour éviter les demandes répétées de permissions
+        // Le stream sera conservé pour les prochaines utilisations
+        
+        // Finaliser la transcription
+        if (currentTranscript.trim()) {
+          finalizeLiveTranscription();
+          statusText.textContent = 'Traitement de votre réponse...';
+          console.log('Transcription finale:', currentTranscript.trim());
+          
+          // Traiter la réponse après un court délai
+          setTimeout(() => {
+            processResponse(currentTranscript.trim());
+          }, 1500);
+        } else {
+          // Supprimer la bulle vide si aucune transcription
+          const liveMessage = document.getElementById('liveTranscription');
+          if (liveMessage) {
+            liveMessage.remove();
+          }
+          statusText.textContent = 'Aucune parole détectée. Cliquez sur le microphone pour réessayer.';
+        }
+        
+        console.log('Arrêt de la reconnaissance vocale');
+      }
+      
+      // Finaliser la bulle de transcription en temps réel
+      function finalizeLiveTranscription() {
+        const liveMessage = document.getElementById('liveTranscription');
+        if (liveMessage) {
+          // Supprimer l'animation et la bordure bleue
+          const bubble = liveMessage.querySelector('.bg-gradient-to-r');
+          if (bubble) {
+            bubble.classList.remove('animate-pulse', 'border-2', 'border-blue-300');
+          }
+          
+          // Changer le texte de statut
+          const statusElement = liveMessage.querySelector('.text-right');
+          if (statusElement) {
+            statusElement.textContent = 'À l\'instant';
+          }
+        }
+      }
+      
+      // Traiter la réponse
+      async function processResponse(transcript) {
+        if (!transcript || transcript.trim() === '') {
+          statusText.textContent = 'Aucune réponse détectée. Cliquez sur le microphone pour réessayer.';
+          return;
+        }
+        
+        // Ajouter la réponse de l'utilisateur à l'historique
+        conversationHistory.push({
+          role: 'user',
+          content: transcript.trim()
+        });
+        
+        // Afficher l'indicateur de frappe
+        showTypingIndicator();
+        statusText.textContent = 'L\'IA réfléchit à sa réponse...';
+        
+        try {
+          // Appeler l'API GPT pour obtenir une réponse
+          const aiResponse = await callGPTAPI(transcript.trim());
+          
+          hideTypingIndicator();
+          
+          if (aiResponse) {
+            // Ajouter la réponse de l'IA à l'historique
+            conversationHistory.push({
+              role: 'assistant',
+              content: aiResponse
+            });
+            
+            // Afficher le message de l'IA
+            addAIMessage(aiResponse);
+            
+            // Lire la réponse à voix haute
+            await speakText(aiResponse);
+            
+            // Après la lecture, permettre à l'utilisateur de répondre
+            statusText.textContent = 'Cliquez sur le microphone pour répondre';
+            
+            // Incrémenter le compteur de questions seulement pour le suivi
+            currentQuestion++;
+            updateProgress();
+            
+            // La session continue indéfiniment jusqu'à ce que l'utilisateur clique sur "Quitter"
+          } else {
+            statusText.textContent = 'Erreur lors de la génération de la réponse. Cliquez sur le microphone pour réessayer.';
+          }
+        } catch (error) {
+          console.error('Erreur lors du traitement de la réponse:', error);
+          hideTypingIndicator();
+          statusText.textContent = 'Erreur de connexion. Cliquez sur le microphone pour réessayer.';
+        }
+      }
+      
+      // Ajouter un message utilisateur
+      function addUserMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chat-message mb-6';
+        messageDiv.innerHTML = `
+          <div class="flex gap-4 justify-end">
+            <div class="flex-1 max-w-[70%]">
+              <div class="bg-[#f3e3d7] rounded-2xl rounded-tr-sm p-4">
+                <p class="text-[#171412] text-base font-normal leading-normal">
+                  ${message}
+                </p>
+              </div>
+              <p class="text-[#827468] text-xs font-normal leading-normal mt-2 mr-4 text-right">À l'instant</p>
+            </div>
+            <div class="w-8 h-8 bg-[#e4e0dd] rounded-full flex items-center justify-center flex-shrink-0">
+              <span class="text-[#171412] text-sm font-bold">👤</span>
+            </div>
+          </div>
+        `;
+        
+        chatMessages.insertBefore(messageDiv, typingIndicator);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      
+      // Ajouter un message IA
+      function addAIMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chat-message mb-8';
+        messageDiv.innerHTML = `
+          <div class="flex gap-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-[#f3e3d7] to-[#e8d5c4] rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+              <svg class="w-6 h-6 text-[#171412]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                <circle cx="9" cy="9" r="1.5"/>
+                <circle cx="15" cy="9" r="1.5"/>
+                <path d="M8 13h8v1H8z"/>
+              </svg>
+            </div>
+            <div class="flex-1 max-w-[85%]">
+              <div class="bg-gradient-to-r from-[#f9f7f6] to-[#faf8f7] rounded-3xl rounded-tl-lg p-6 shadow-sm border border-[#f0ede9]/50">
+                <p class="text-[#171412] text-base font-medium leading-relaxed">
+                  ${message}
+                </p>
+              </div>
+              <p class="text-[#827468] text-xs font-medium leading-normal mt-3 ml-6">À l'instant</p>
+            </div>
+          </div>
+        `;
+        
+        chatMessages.insertBefore(messageDiv, typingIndicator);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      
+      // Afficher l'indicateur de frappe
+      function showTypingIndicator() {
+        typingIndicator.style.display = 'block';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      
+      // Masquer l'indicateur de frappe
+      function hideTypingIndicator() {
+        typingIndicator.style.display = 'none';
+      }
+      
+      // Passer à la question suivante
+      function nextQuestion() {
+        currentQuestion++;
+        updateProgress();
+        
+        if (currentQuestion > totalQuestions) {
+          endSession();
+        }
+      }
+      
+      // Mettre à jour la progression
+      function updateProgress() {
+        const progressBar = document.querySelector('.bg-\\[\\#f3e3d7\\]');
+        const progressText = document.querySelector('.section-animate:last-child p');
+        const questionCounter = document.querySelector('.bg-white.rounded-xl.px-4.py-2.border p');
+        
+        const percentage = (currentQuestion / totalQuestions) * 100;
+        progressBar.style.width = percentage + '%';
+        progressText.textContent = `Progression de la session : ${currentQuestion}/${totalQuestions} questions`;
+        questionCounter.textContent = `Question ${currentQuestion}/${totalQuestions}`;
+      }
+      
+      // Basculer pause/play
+      function togglePause() {
+        isPaused = !isPaused;
+        
+        if (isPaused) {
+          // Arrêter la synthèse vocale si en cours
+          if (isAISpeaking) {
+            stopSpeaking();
+          }
+          
+          // Arrêter l'enregistrement si en cours
+          if (isRecording) {
+            stopRecording();
+          }
+          
+          pauseIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          statusText.textContent = 'Session en pause - Cliquez sur play pour continuer';
+          micButton.style.opacity = '0.5';
+        } else {
+          pauseIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+          statusText.textContent = 'Cliquez sur le microphone pour répondre';
+          micButton.style.opacity = '1';
+        }
+      }
+      
+      // Terminer la session
+      function endSession() {
+        if (confirm('Êtes-vous sûr de vouloir terminer cette session ?')) {
+          // Nettoyer le stream du microphone à la fin de la session
+          if (microphoneStream) {
+            microphoneStream.getTracks().forEach(track => track.stop());
+            microphoneStream = null;
+          }
+          
+          // Arrêter la reconnaissance vocale
+          if (recognition) {
+            recognition.stop();
+          }
+          
+          // Arrêter la synthèse vocale
+          if (isAISpeaking) {
+            stopSpeaking();
+          }
+          
+          // Rediriger vers la page de configuration
+          window.location.href = 'Ecran_de_configuration_coach_simul.html';
+        }
+      }
+      
+
+      
+      // Minuteur de session
+      function updateTimer() {
+        const timerElement = document.querySelector('.bg-white.rounded-xl.px-4.py-2.border:last-child p');
+        const elapsed = Math.floor((Date.now() - sessionStartTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+        
+        timerElement.textContent = `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      }
+      
+      // Initialisation
+      document.addEventListener('DOMContentLoaded', async function() {
+        // Charger la configuration de session
+        if (!loadSessionConfig()) {
+          alert('Aucune configuration de session trouvée. Retour à la configuration.');
+          window.location.href = 'Ecran_de_configuration_coach_simul.html';
+          return;
+        }
+        
+        // Démarrer le minuteur
+        setInterval(updateTimer, 1000);
+        
+        // Initialiser la reconnaissance vocale
+        if (initSpeechRecognition()) {
+          statusText.textContent = 'Reconnaissance vocale prête. Cliquez sur le microphone pour répondre';
+        } else {
+          statusText.innerHTML = '<span class="text-red-600">⚠️ Reconnaissance vocale non disponible. Veuillez utiliser Chrome, Edge ou Safari.</span>';
+          micButton.style.opacity = '0.5';
+          micButton.disabled = true;
+        }
+        
+        // Attendre que les voix soient chargées pour la synthèse vocale
+        if (speechSynthesis.getVoices().length === 0) {
+          speechSynthesis.addEventListener('voiceschanged', () => {
+            console.log('Voix de synthèse chargées:', speechSynthesis.getVoices().length);
+          });
+        }
+        
+        // Vérifier l'authentification
+        checkAuthentication();
+        
+        // Lire le message d'accueil de l'IA
+        setTimeout(async () => {
+          const welcomeMessage = 'Bonjour ! Je suis ravi de vous accompagner dans cette simulation d\'entretien. Nous allons commencer par une question classique : pouvez-vous vous présenter en quelques mots ?';
+          await speakText(welcomeMessage);
+        }, 1000);
+      });
+      
+      // Nettoyer les ressources lors de la fermeture de la page
+      window.addEventListener('beforeunload', function() {
+        if (microphoneStream) {
+          microphoneStream.getTracks().forEach(track => track.stop());
+          microphoneStream = null;
+        }
+        if (recognition) {
+          recognition.stop();
+        }
+        if (isAISpeaking) {
+          stopSpeaking();
+        }
+      });
+      
+      // Gestion des permissions microphone
+      async function checkMicrophonePermission() {
+        try {
+          // Vérifier si l'autorisation a déjà été accordée et sauvegardée
+          const savedPermission = localStorage.getItem('microphonePermissionGranted');
+          
+          // Si on a déjà une permission sauvegardée et un stream actif, pas besoin de redemander
+          if (savedPermission === 'true' && microphoneStream) {
+            return true;
+          }
+          
+          // Si on a déjà une permission sauvegardée mais pas de stream, on fait confiance au localStorage
+          if (savedPermission === 'true') {
+            return true;
+          }
+          
+          // Sinon, demander la permission et garder le stream
+          if (!microphoneStream) {
+            microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+          
+          // Sauvegarder que la permission a été accordée
+          localStorage.setItem('microphonePermissionGranted', 'true');
+          return true;
+        } catch (error) {
+          console.error('Erreur d\'accès au microphone:', error);
+          
+          // Supprimer la sauvegarde si l'accès échoue
+          localStorage.removeItem('microphonePermissionGranted');
+          microphoneStream = null;
+          
+          if (error.name === 'NotAllowedError') {
+            statusText.innerHTML = '<span class="text-red-600">⚠️ Accès au microphone refusé. Veuillez autoriser l\'accès dans les paramètres du navigateur.</span>';
+          } else if (error.name === 'NotFoundError') {
+            statusText.innerHTML = '<span class="text-red-600">⚠️ Aucun microphone détecté sur cet appareil.</span>';
+          } else {
+            statusText.innerHTML = '<span class="text-red-600">⚠️ Erreur d\'accès au microphone. Veuillez réessayer.</span>';
+          }
+          return false;
+        }
+      }
+      
+      // Fonction pour réinitialiser les permissions du microphone
+      function resetMicrophonePermission() {
+        localStorage.removeItem('microphonePermissionGranted');
+        
+        // Arrêter et nettoyer le stream existant
+        if (microphoneStream) {
+          microphoneStream.getTracks().forEach(track => track.stop());
+          microphoneStream = null;
+        }
+        
+        statusText.textContent = 'Permissions réinitialisées. Cliquez sur le microphone pour autoriser à nouveau l\'accès.';
+      }
+      
+      // Charger la configuration de session
+      function loadSessionConfig() {
+        try {
+          const configStr = localStorage.getItem('interviewSessionConfig');
+          if (configStr) {
+            sessionConfig = JSON.parse(configStr);
+            totalQuestions = parseInt(sessionConfig.questionCount) || 5;
+            
+            // Mettre à jour l'interface avec les informations de session
+            updateSessionInfo();
+            
+            // Initialiser l'historique de conversation avec le prompt système
+            conversationHistory = [
+              {
+                role: 'system',
+                content: sessionConfig.aiPrompt
+              },
+              {
+                role: 'assistant',
+                content: 'Bonjour ! Je suis ravi de vous accompagner dans cette simulation d\'entretien. Nous allons commencer par une question classique : pouvez-vous vous présenter en quelques mots ?'
+              }
+            ];
+            
+            console.log('Configuration de session chargée:', sessionConfig);
+            return true;
+          }
+        } catch (error) {
+          console.error('Erreur lors du chargement de la configuration:', error);
+        }
+        return false;
+      }
+      
+      // Mettre à jour les informations de session dans l'interface
+      function updateSessionInfo() {
+        if (sessionConfig) {
+          const sessionInfo = document.querySelector('.section-animate .flex.items-center.gap-3 p');
+          if (sessionInfo) {
+            sessionInfo.textContent = `Coach IA • ${sessionConfig.interviewType} • Niveau ${sessionConfig.difficulty}`;
+          }
+          
+          const questionCounter = document.querySelector('.bg-white\\/80.backdrop-blur-sm.rounded-2xl.px-6.py-3 p');
+          if (questionCounter) {
+            questionCounter.textContent = `Question ${currentQuestion}/${totalQuestions}`;
+          }
+        }
+      }
+      
+      // Appeler l'API GPT via Supabase Edge Function
+      async function callGPTAPI(userMessage) {
+        try {
+          // Gérer la limite de l'historique des conversations pour éviter la perte de contexte
+          const maxHistoryLength = 20; // Garder les 20 derniers messages + le prompt système
+          
+          // Si l'historique devient trop long, garder le prompt système et les messages les plus récents
+          if (conversationHistory.length > maxHistoryLength) {
+            const systemPrompt = conversationHistory[0]; // Le prompt système est toujours en premier
+            const recentMessages = conversationHistory.slice(-(maxHistoryLength - 1)); // Garder les messages récents
+            conversationHistory = [systemPrompt, ...recentMessages];
+            console.log('🧹 Historique des conversations nettoyé pour maintenir le contexte');
+          }
+          
+          // Préparer les messages pour l'API
+          const messages = [...conversationHistory, {
+            role: 'user',
+            content: userMessage
+          }];
+          
+          console.log(`📊 Historique: ${conversationHistory.length} messages, Total envoyé: ${messages.length} messages`);
+          
+          // Générer un ID de session unique
+          const sessionId = sessionConfig?.sessionId || 'session_' + Date.now();
+          
+          console.log('📡 Appel à Supabase Edge Function...');
+          
+          // Utiliser l'URL de votre projet Supabase
+          const supabaseUrl = supabase.supabaseUrl; // Depuis supabase-config.js
+          const functionUrl = `${supabaseUrl}/functions/v1/chat-ai`;
+          
+          const response = await fetch(functionUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${supabase.supabaseKey}`
+            },
+            body: JSON.stringify({
+              messages: messages,
+              sessionId: sessionId
+            })
+          });
+          
+          if (!response.ok) {
+            const errorData = await response.json();
+            console.warn('Erreur Supabase:', errorData.error);
+            
+            // Utiliser la réponse de secours du serveur si disponible
+            if (errorData.fallback) {
+              return errorData.fallback;
+            }
+            
+            throw new Error(`Erreur Supabase: ${errorData.error || 'Erreur inconnue'}`);
+          }
+          
+          const data = await response.json();
+          
+          if (data.success && data.response) {
+            console.log('✅ Réponse reçue de Supabase');
+            return data.response;
+          } else {
+            console.warn('⚠️ Utilisation de la réponse de secours');
+            return data.fallback || "Je suis désolé, je ne peux pas répondre pour le moment.";
+          }
+          
+        } catch (error) {
+          console.error('❌ Erreur lors de l\'appel à Supabase:', error);
+          
+          // Vérifier si Supabase est accessible
+          if (error.message.includes('fetch')) {
+            console.warn('Supabase non accessible, utilisation des réponses de secours locales');
+          }
+          
+          // Retourner une réponse de secours locale
+          return getFallbackResponse(userMessage);
+        }
+      }
+      
+      // Réponses de secours si l'API GPT n'est pas disponible
+      function getFallbackResponse(userMessage) {
+        const fallbackResponses = [
+          "C'est très intéressant ! Pouvez-vous me donner plus de détails sur ce point ?",
+          "Excellent ! Cela montre votre capacité d'adaptation. Continuons avec la question suivante.",
+          "Parfait ! Votre expérience semble très pertinente pour ce type de poste.",
+          "Très bien ! J'aimerais maintenant explorer un autre aspect de votre profil.",
+          "Merci pour cette réponse détaillée ! Passons à la suite de notre entretien."
+        ];
+        
+        return fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+      }
+      
+      // Synthèse vocale
+      async function speakText(text) {
+        return new Promise((resolve) => {
+          // Arrêter toute synthèse en cours
+          speechSynthesis.cancel();
+          
+          // Créer un nouvel objet SpeechSynthesisUtterance
+          const utterance = new SpeechSynthesisUtterance(text);
+          
+          // Configuration de la voix
+          utterance.lang = 'fr-FR';
+          utterance.rate = 0.9;
+          utterance.pitch = 1;
+          utterance.volume = 0.8;
+          
+          // Essayer de sélectionner une voix française
+          const voices = speechSynthesis.getVoices();
+          const frenchVoice = voices.find(voice => voice.lang.startsWith('fr'));
+          if (frenchVoice) {
+            utterance.voice = frenchVoice;
+          }
+          
+          // Marquer que l'IA parle
+          isAISpeaking = true;
+          statusText.textContent = 'L\'IA vous répond...';
+          
+          // Événements de la synthèse vocale
+          utterance.onstart = () => {
+            console.log('Début de la synthèse vocale');
+          };
+          
+          utterance.onend = () => {
+            console.log('Synthèse vocale terminée');
+            isAISpeaking = false;
+            
+            // Activer automatiquement le microphone après que l'IA ait fini de parler
+            setTimeout(() => {
+              if (!isPaused && !isRecording) {
+                // Vérifier si les permissions sont déjà accordées avant d'activer
+                const savedPermission = localStorage.getItem('microphonePermissionGranted');
+                if (savedPermission === 'true') {
+                  // Utiliser toggleRecording au lieu de startRecording directement
+                  // pour éviter les problèmes de permissions
+                  toggleRecording();
+                } else {
+                  // Si pas de permissions sauvegardées, afficher le message
+                  statusText.textContent = 'Cliquez sur le microphone pour répondre';
+                }
+              }
+            }, 500);
+            
+            resolve();
+          };
+          
+          utterance.onerror = (event) => {
+            console.error('Erreur de synthèse vocale:', event.error);
+            isAISpeaking = false;
+            
+            // Activer automatiquement le microphone même en cas d'erreur
+            setTimeout(() => {
+              if (!isPaused && !isRecording) {
+                // Vérifier si les permissions sont déjà accordées avant d'activer
+                const savedPermission = localStorage.getItem('microphonePermissionGranted');
+                if (savedPermission === 'true') {
+                  // Utiliser toggleRecording au lieu de startRecording directement
+                  toggleRecording();
+                } else {
+                  // Si pas de permissions sauvegardées, afficher le message
+                  statusText.textContent = 'Cliquez sur le microphone pour répondre';
+                }
+              }
+            }, 500);
+            
+            resolve();
+          };
+          
+          // Démarrer la synthèse
+          speechSynthesis.speak(utterance);
+        });
+      }
+      
+      // Arrêter la synthèse vocale
+      function stopSpeaking() {
+        speechSynthesis.cancel();
+        isAISpeaking = false;
+      }
+      
+      // Fonction d'authentification (à adapter selon votre système)
+      async function checkAuthentication() {
+        try {
+          // Vérification avec Supabase si configuré
+          if (typeof supabase !== 'undefined') {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+              window.location.href = 'Ecran_de_connexion.html';
+            }
+          }
+        } catch (error) {
+          console.log('Authentification non configurée');
+        }
+      }
+    </script>
+  </body>
+</html>
